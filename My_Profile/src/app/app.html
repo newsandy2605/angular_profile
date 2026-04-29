@@ -1,0 +1,211 @@
+<div class="app-container">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">Portfolio</span>
+      </div>
+      <ul class="nav-links">
+        <li><a (click)="scrollToSection('hero')">Home</a></li>
+        <li><a (click)="scrollToSection('about')">About</a></li>
+        <li><a (click)="scrollToSection('skills')">Skills</a></li>
+        <li><a (click)="scrollToSection('projects')">Projects</a></li>
+        <li><a (click)="scrollToSection('education')">Education</a></li>
+        <li><a (click)="scrollToSection('contact')">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-background">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+    <div class="hero-content animate-in">
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">{{ personalInfo.name }}</span>
+      </h1>
+      <p class="hero-tagline animate-in delay-1">{{ personalInfo.tagline }}</p>
+      <div class="hero-buttons animate-in delay-2">
+        <button class="btn btn-primary" (click)="scrollToSection('projects')">View My Work</button>
+        <button class="btn btn-secondary" (click)="downloadResume()">Download Resume</button>
+      </div>
+      <div class="social-links animate-in delay-3">
+        <a *ngFor="let social of socialLinks" [href]="social.url" target="_blank" class="social-link">
+          <span class="social-icon">{{ social.icon }}</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator animate-in delay-4">
+      <span class="scroll-text">Scroll Down</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-number">01.</span> About Me
+      </h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p class="about-bio">{{ personalInfo.bio }}</p>
+          <div class="about-details">
+            <div class="detail-item">
+              <span class="detail-icon">📧</span>
+              <span class="detail-text">{{ personalInfo.email }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <span class="detail-text">{{ personalInfo.location }}</span>
+            </div>
+            <div class="detail-item" *ngIf="personalInfo.availableForWork">
+              <span class="detail-icon">💼</span>
+              <span class="detail-text status-available">Available for freelance work</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="profile-card">
+            <div class="card-glow"></div>
+            <div class="profile-avatar">
+              <div class="avatar-placeholder">👨‍💻</div>
+            </div>
+            <div class="card-stats">
+              <div class="stat">
+                <div class="stat-number">{{ projects.length }}+</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">{{ skills.length }}+</div>
+                <div class="stat-label">Skills</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">{{ education.length }}</div>
+                <div class="stat-label">Degrees</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-number">02.</span> Skills & Expertise
+      </h2>
+      <div class="skills-grid">
+        <div *ngFor="let category of skillCategories" class="skill-category">
+          <h3 class="category-title">{{ category }}</h3>
+          <div class="skills-list">
+            <div *ngFor="let skill of getSkillsByCategory(category)" class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">{{ skill.name }}</span>
+                <span class="skill-percentage">{{ skill.level }}%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" [style.width.%]="skill.level"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-number">03.</span> Featured Projects
+      </h2>
+      <div class="projects-grid">
+        <div *ngFor="let project of projects; let i = index" class="project-card" [class.delay-1]="i % 3 === 0" [class.delay-2]="i % 3 === 1" [class.delay-3]="i % 3 === 2">
+          <div class="project-gradient" [style.background]="project.gradient"></div>
+          <div class="project-content">
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-description">{{ project.description }}</p>
+            <div class="project-tech">
+              <span *ngFor="let tech of project.technologies" class="tech-tag">{{ tech }}</span>
+            </div>
+            <div class="project-links">
+              <a [href]="project.githubUrl" target="_blank" class="project-link github-link">
+                <span class="link-icon">💻</span> GitHub Repo
+              </a>
+              <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" class="project-link live-link">
+                <span class="link-icon">🚀</span> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline Section -->
+  <section id="education" class="education-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-number">04.</span> Education Journey
+      </h2>
+      <div class="timeline">
+        <div *ngFor="let edu of education; let i = index" class="timeline-item" [class.left]="i % 2 === 0" [class.right]="i % 2 !== 0">
+          <div class="timeline-marker">
+            <span class="marker-icon">{{ edu.icon }}</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-year">{{ edu.year }}</div>
+            <h3 class="timeline-title">{{ edu.degree }}</h3>
+            <p class="timeline-institution">{{ edu.institution }}</p>
+            <p class="timeline-description">{{ edu.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-number">05.</span> Get In Touch
+      </h2>
+      <div class="contact-content">
+        <div class="contact-text">
+          <h3 class="contact-heading">Let's Create Something Amazing Together!</h3>
+          <p class="contact-description">
+            I'm always interested in hearing about new projects and opportunities. 
+            Whether you have a question or just want to say hi, feel free to reach out!
+          </p>
+        </div>
+        <div class="contact-buttons">
+          <a [href]="'mailto:' + personalInfo.email" class="btn btn-primary btn-large">
+            <span class="btn-icon">📧</span> Send Email
+          </a>
+          <a [href]="socialLinks[1].url" target="_blank" class="btn btn-secondary btn-large">
+            <span class="btn-icon">💼</span> Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-text">
+          Designed & Built by <span class="gradient-text">{{ personalInfo.name }}</span>
+        </p>
+        <p class="footer-copyright">© 2024 All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,75 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary: #FF6B35;
+  --secondary: #F7931E;
+  --accent: #FDC830;
+  --purple: #C44569;
+  --blue: #3A86FF;
+  --green: #06FFA5;
+  --pink: #FF006E;
+  --dark: #1A1A2E;
+  --darker: #0F0F1E;
+  --light: #F8F9FA;
+  --gray: #EAEAEA;
+  --text-dark: #1A1A2E;
+  --text-light: #E0E0E0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--darker);
+  color: var(--text-light);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add all the animation keyframes and other global styles */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
